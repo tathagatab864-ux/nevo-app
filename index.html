@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="NEVO - Your Personal Life OS. Your life, intelligently organized.">
+
+  <meta name="application-name" content="NEVO">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NEVO">
+
+  <title>NEVO | Your Personal Life OS</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">NEVO</div>
+
+    <nav class="sidebar-nav">
+
+      <button class="nav-item active" data-page="home">🏠 Home</button>
+      <button class="nav-item" data-page="calendar">📅 Calendar</button>
+      <button class="nav-item" data-page="panjika">🪔 Bengali Panjika</button>
+      <button class="nav-item" data-page="festivals">🎉 Puja & Festivals</button>
+      <button class="nav-item" data-page="auspicious">💍 Auspicious Dates</button>
+
+      <button class="nav-item" data-page="tasks">✅ Tasks</button>
+      <button class="nav-item" data-page="notes">📝 Notes</button>
+      <button class="nav-item" data-page="finance">💰 Finance</button>
+      <button class="nav-item" data-page="calculator">🧮 Calculator</button>
+      <button class="nav-item" data-page="shopping">🛍️ Shopping</button>
+
+      <button class="nav-item" data-page="weather">🌤️ Weather</button>
+      <button class="nav-item" data-page="reminders">⏰ Reminders</button>
+      <button class="nav-item" data-page="study">📚 Study</button>
+      <button class="nav-item" data-page="wellness">❤️ Wellness</button>
+
+      <button class="nav-item" data-page="events">🎂 Special Events</button>
+      <button class="nav-item" data-page="worldclock">🌍 World Clock</button>
+
+      <button class="nav-item" data-page="analytics">📊 Analytics</button>
+
+      <button class="nav-item" data-page="backup">💾 Backup</button>
+      <button class="nav-item" data-page="settings">⚙️ Settings</button>
+      <button class="nav-item" data-page="extras">✨ Extra Features</button>
+
+    </nav>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div>
+        <h1 class="page-title" id="pageTitle">Home Dashboard</h1>
+        <p class="subtitle">Your life. One smart space.</p>
+      </div>
+
+      <div id="digitalClock">--:--:--</div>
+
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home" class="section active">
+
+      <h2>Welcome to NEVO</h2>
+
+      <p id="todayDate" class="subtitle"></p>
+      <p id="currentDate" class="subtitle"></p>
+
+      <div class="dashboard-grid">
+
+        <div class="glass-card">
+          <div class="stat-label">Tasks</div>
+          <div class="stat-value" id="taskCount">0</div>
+        </div>
+
+        <div class="glass-card">
+          <div class="stat-label">Notes</div>
+          <div class="stat-value" id="noteCount">0</div>
+        </div>
+
+        <div class="glass-card">
+          <div class="stat-label">Expenses</div>
+          <div class="stat-value" id="expenseCount">0</div>
+        </div>
+
+      </div>
+
+      <div class="glass-card" style="margin-top:20px">
+        <h3>Daily Overview</h3>
+        <div id="dashboardOverview"></div>
+      </div>
+
+    </section>
+
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="section">
+
+      <div id="calendarContent">
+
+        <div class="calendar-panel">
+
+          <div class="calendar-toolbar">
+
+            <button id="calPrev">❮</button>
+            <h2 id="calMonthTitle">January 2027</h2>
+            <button id="calNext">❯</button>
+            <button id="calToday">Today</button>
+
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+
+          <div id="calendarGrid" class="calendar-grid"></div>
+
+          <div class="calendar-legend">
+
+            <div class="legend-item">
+              <span class="legend-dot legend-school"></span>
+              WBBSE School Holiday
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot legend-puja"></span>
+              Puja / Festival
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot legend-holiday"></span>
+              General Holiday
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot legend-observance"></span>
+              Observance
+            </div>
+
+          </div>
+
+          <div id="calendarDayDetails" class="glass-card">
+            <h3>Select a date</h3>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PANJIKA -->
+    <section id="panjika" class="section">
+      <div id="panjikaContent"></div>
+    </section>
+
+
+    <!-- FESTIVALS -->
+    <section id="festivals" class="section">
+      <div id="festivalContent"></div>
+    </section>
+
+
+    <!-- AUSPICIOUS DATES -->
+    <section id="auspicious" class="section">
+
+      <div class="glass-card">
+
+        <h2>💍 Auspicious Dates 2027</h2>
+
+        <p class="subtitle">
+          Auspicious dates for Marriage, Upanayan and Annaprashan.
+        </p>
+
+        <div id="auspiciousDates">
+
+          <div class="auspicious-tabs">
+
+            <button data-type="marriage">Marriage</button>
+            <button data-type="upanayan">Upanayan</button>
+            <button data-type="annaprashan">Annaprashan</button>
+
+          </div>
+
+          <div id="auspiciousContent"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TASKS -->
+    <section id="tasks" class="section">
+
+      <div class="glass-card">
+
+        <h2>Tasks & Productivity</h2>
+
+        <input id="taskInput" type="text" placeholder="Enter a task">
+
+        <button class="primary-btn" id="addTaskButton">
+          Add Task
+        </button>
+
+        <div id="taskList"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- NOTES -->
+    <section id="notes" class="section">
+
+      <div class="glass-card">
+
+        <h2>Notes</h2>
+
+        <input id="noteTitle" type="text" placeholder="Note title">
+
+        <textarea id="noteInput" placeholder="Write your note"></textarea>
+
+        <button class="primary-btn" id="saveNoteButton">
+          Save Note
+        </button>
+
+        <div id="noteList"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FINANCE -->
+    <section id="finance" class="section">
+
+      <div class="glass-card">
+
+        <h2>Finance Manager</h2>
+
+        <input id="financeAmount" type="number" placeholder="Amount">
+
+        <select id="financeType">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+
+        <input id="financeDescription" type="text" placeholder="Description">
+
+        <button class="primary-btn" id="addFinanceButton">
+          Add Transaction
+        </button>
+
+        <div id="financeList"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CALCULATOR -->
+    <section id="calculator" class="section">
+
+      <div class="glass-card">
+        <h2>Advanced Calculator</h2>
+        <p>Calculator module is managed by calculator.js.</p>
+      </div>
+
+    </section>
+
+
+    <!-- SHOPPING -->
+    <section id="shopping" class="section">
+
+      <div class="glass-card">
+
+        <h2>Smart Shopping</h2>
+
+        <input id="shoppingSearch" type="search" placeholder="Search products">
+
+        <button class="primary-btn" id="shoppingSearchButton">
+          Search
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- WEATHER -->
+    <section id="weather" class="section">
+      <div class="glass-card">
+        <h2>Weather & Environment</h2>
+      </div>
+    </section>
+
+
+    <!-- REMINDERS -->
+    <section id="reminders" class="section">
+      <div class="glass-card">
+        <h2>Reminders & Notifications</h2>
+      </div>
+    </section>
+
+
+    <!-- STUDY -->
+    <section id="study" class="section"></section>
+
+
+    <!-- WELLNESS -->
+    <section id="wellness" class="section"></section>
+
+
+    <!-- SPECIAL EVENTS -->
+    <section id="events" class="section"></section>
+
+
+    <!-- WORLD CLOCK -->
+    <section id="worldclock" class="section"></section>
+
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="section">
+      <div class="glass-card">
+        <h2>Analytics & Reports</h2>
+      </div>
+    </section>
+
+
+    <!-- BACKUP -->
+    <section id="backup" class="section">
+
+      <div class="glass-card">
+
+        <h2>Backup & Restore</h2>
+
+        <button class="primary-btn" id="backupButton">
+          Download Backup
+        </button>
+
+        <input type="file" id="restoreInput" accept=".json">
+
+        <button class="primary-btn" id="restoreButton">
+          Restore Backup
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+    <section id="settings" class="section">
+
+      <div class="glass-card">
+
+        <h2>Personalization & Settings</h2>
+
+        <button id="settingsThemeButton" class="primary-btn">
+          Toggle Theme
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- EXTRA FEATURES -->
+    <section id="extras" class="section">
+      <div class="glass-card">
+        <h2>Extra Features</h2>
+      </div>
+    </section>
+
+
+  </main>
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+  <button class="nav-item active" data-page="home">Home</button>
+  <button class="nav-item" data-page="calendar">Calendar</button>
+  <button class="nav-item" data-page="panjika">Panjika</button>
+  <button class="nav-item" data-page="tasks">Tasks</button>
+  <button class="nav-item" data-page="settings">Settings</button>
+
+</nav>
+
+
+<!-- DATA FILES -->
+<script src="./data/calendar-events.js" defer></script>
+<script src="./data/panjika-2027.js" defer></script>
+<script src="./data/festivals-2027.js" defer></script>
+<script src="./data/auspicious-dates-2027.js" defer></script>
+<script src="./data/vrata-library-2027.js" defer></script>
+
+
+<!-- CORE APPLICATION -->
+<script src="./js/app.js" defer></script>
+
+
+<!-- FEATURE MODULES -->
+<script src="./js/tasks.js" defer></script>
+<script src="./js/notes.js" defer></script>
+<script src="./js/finance.js" defer></script>
+<script src="./js/calculator.js" defer></script>
+<script src="./js/shopping.js" defer></script>
+<script src="./js/weather.js" defer></script>
+<script src="./js/reminders.js" defer></script>
+<script src="./js/study.js" defer></script>
+<script src="./js/wellness.js" defer></script>
+<script src="./js/events.js" defer></script>
+<script src="./js/worldclock.js" defer></script>
+<script src="./js/analytics.js" defer></script>
+<script src="./js/backup.js" defer></script>
+<script src="./js/settings.js" defer></script>
+
+
+<!-- CALENDAR AND PANJIKA MODULES -->
+<script src="./js/calendar.js" defer></script>
+<script src="./js/panjika.js" defer></script>
+<script src="./js/festivals.js" defer></script>
+<script src="./js/auspicious.js" defer></script>
+<script src="./js/vrata-ui.js" defer></script>
+
+</body>
+</html>
